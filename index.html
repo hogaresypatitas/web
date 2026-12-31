@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mascotas en adopción en el Perú</title>
+  <meta name="description" content="Perros, gatos, conejos y otras mascotas que buscan hogar en el Perú. Publica gratis y sin crear una cuenta.">
+  <!-- Vista previa al compartir el enlace. Si cambia la dirección de la web, cámbiala también aquí. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hogares y Patitas">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Hogares y Patitas: mascotas en adopción en el Perú">
+  <meta property="og:description" content="Perros, gatos, conejos y más buscan hogar. Encuentra uno cerca de ti y escribe por WhatsApp.">
+  <meta property="og:url" content="https://cesar-mora.github.io/hogaresypatitas/">
+  <meta property="og:image" content="https://cesar-mora.github.io/hogaresypatitas/portada.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hogares y Patitas: buscan hogar en todo el Perú">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="demo" id="demo" hidden>Modo de prueba: estas mascotas son ejemplos.</div>
+  <header class="cabecera"><div class="ancho">
+    <div class="barra">
+      <a class="marca" href="index.html">🐾 <span data-nombre></span></a>
+      <a class="boton sol" href="publicar.html">Publicar mascota</a>
+    </div>
+    <div class="portada">
+      <h1>Buscan hogar en todo el Perú</h1>
+      <p>Perros, gatos, conejos y más en adopción cerca de ti</p>
+    </div>
+  </div></header>
+
+  <main class="ancho">
+    <div class="filtros">
+      <label>Mascota <select id="f-especie"></select></label>
+      <div class="doble"><span class="rotulo" id="r-sexo">Sexo</span>
+        <div class="segmentos" id="f-sexo" role="group" aria-labelledby="r-sexo">
+          <button type="button" data-v="" aria-pressed="true">Todos</button>
+          <button type="button" data-v="Hembra" aria-pressed="false">Hembra</button>
+          <button type="button" data-v="Macho" aria-pressed="false">Macho</button>
+        </div></div>
+      <label>Tamaño <select id="f-tamano"></select></label>
+      <label>Departamento <select id="f-departamento"></select></label>
+      <label id="c-provincia" hidden>Provincia <select id="f-provincia"></select></label>
+      <label>Distrito <select id="f-distrito"></select></label>
+    </div>
+    <p class="conteo" id="conteo" role="status">Cargando mascotas…</p>
+    <div class="rejilla" id="rejilla"></div>
+  </main>
+
+  <dialog id="dialogo" aria-labelledby="d-nombre">
+    <button class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
+    <div class="detalle" id="detalle"></div>
+  </dialog>
+
+  <footer class="pie"><div class="ancho">
+    <p>Adoptar no tiene precio de venta. Desconfía de quien te pida dinero por adelantado.</p>
+    <p id="contacto" hidden>Dudas o preguntas al correo: <a></a></p>
+  </div></footer>
+
+  <script src="config.js"></script>
+  <script src="ubicaciones.js"></script>
+  <script src="comun.js"></script>
+  <script src="galeria.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publicar una mascota</title>
+  <!-- Vista previa al compartir el enlace. Si cambia la dirección de la web, cámbiala también aquí. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hogares y Patitas">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Publica una mascota en adopción | Hogares y Patitas">
+  <meta property="og:description" content="Sube sus fotos y datos gratis, sin crear una cuenta.">
+  <meta property="og:url" content="https://cesar-mora.github.io/hogaresypatitas/publicar.html">
+  <meta property="og:image" content="https://cesar-mora.github.io/hogaresypatitas/portada.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hogares y Patitas: buscan hogar en todo el Perú">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="demo" id="demo" hidden>Modo de prueba: lo que envíes aquí no se guardará.</div>
+  <header class="cabecera"><div class="ancho barra">
+    <a class="marca" href="index.html">🐾 <span data-nombre></span></a>
+    <a class="boton sol" href="index.html">Ver mascotas</a>
+  </div></header>
+
+  <main class="ancho formulario">
+    <form id="form">
+      <h1>Publica una mascota en adopción</h1>
+      <p>No necesitas crear una cuenta. Revisaremos los datos antes de publicarlos.</p>
+
+      <section class="grupo"><h2>La mascota</h2><div class="campos">
+        <label>¿Qué mascota es? <select name="especie" id="especie" required></select></label>
+        <label id="c-otro" hidden>¿Qué animal es? <input name="otra" id="otra" maxlength="40"></label>
+        <label>Nombre <span class="ayuda">(opcional)</span> <input name="nombre" maxlength="40"></label>
+        <label>Sexo <select name="sexo" required><option value="">Elige</option><option>Hembra</option><option>Macho</option><option>No sé</option></select></label>
+        <label>Tamaño <select name="tamano" id="tamano" required></select></label>
+        <div><span class="rotulo">Edad aproximada <span class="ayuda">(vacío si no la sabes)</span></span>
+          <div class="par"><input name="edadNumero" type="number" min="1" max="40" inputmode="numeric" aria-label="Edad en número">
+          <select name="edadUnidad" aria-label="Meses o años"><option>años</option><option>meses</option></select></div></div>
+        <label>¿Está esterilizada? <select name="esterilizado" data-sino></select></label>
+        <label>¿Está vacunada? <select name="vacunado" data-sino></select></label>
+        <label>¿Está desparasitada? <select name="desparasitado" data-sino></select></label>
+        <label class="todo">Cuéntanos sobre ella <span class="ayuda">Carácter, salud, si convive con niños u otros animales. No pongas direcciones.</span>
+          <textarea name="descripcion" rows="5" minlength="20" maxlength="1000" required></textarea></label>
+      </div></section>
+
+      <section class="grupo"><h2>Fotos</h2>
+        <label>Agrega de 1 a 4 fotos <input type="file" id="fotos" accept="image/*" multiple></label>
+        <div class="previas" id="previas"></div>
+        <p class="error" id="error-fotos" role="alert"></p>
+      </section>
+
+      <section class="grupo"><h2>¿Dónde está?</h2><div class="campos">
+        <label>Departamento <select name="departamento" id="departamento" required></select></label>
+        <label id="c-provincia">Provincia <select name="provincia" id="provincia" required></select></label>
+        <label>Distrito <select name="distrito" id="distrito" required></select></label>
+      </div></section>
+
+      <section class="grupo"><h2>Tu contacto</h2><div class="campos">
+        <label>Tu nombre <input name="contacto" maxlength="60" required autocomplete="name"></label>
+        <label>WhatsApp <span class="ayuda">(9 dígitos)</span> <input name="whatsapp" type="tel" inputmode="numeric" required placeholder="9XX XXX XXX" autocomplete="tel-national"></label>
+      </div></section>
+
+      <div class="grupo">
+        <label class="casilla"><input type="checkbox" name="consiente" required><span>Soy mayor de edad y acepto que las fotos, mi nombre y mi WhatsApp sean públicos en esta web.</span></label>
+        <label class="casilla"><input type="checkbox" name="adopcion" required><span>Es una adopción, no una venta, y tengo permiso para dar en adopción a esta mascota.</span></label>
+        <label class="trampa" aria-hidden="true">No llenar <input name="web" tabindex="-1" autocomplete="off"></label>
+        <button class="boton" id="enviar">Enviar para revisión</button>
+        <p class="error" id="error" role="alert"></p>
+        <p class="ayuda">Para corregir o retirar una publicación, comunícate con nosotros <span id="contacto" hidden>en <a></a></span></p>
+      </div>
+    </form>
+    <section id="gracias" hidden>
+      <h1 tabindex="-1">Recibimos tu publicación</h1>
+      <p>La revisaremos y, si todo está bien, aparecerá en la web.</p>
+      <p class="acciones"><a class="boton" href="index.html">Ver mascotas</a> <a class="boton claro" href="publicar.html">Publicar otra</a></p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="ubicaciones.js"></script>
+  <script src="comun.js"></script>
+  <script src="publicar.js"></script>
+</body>
+</html>
